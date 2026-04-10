@@ -1,0 +1,172 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar__logo {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.navbar__logo-text {
+  color: #1f2937;
+}
+
+.navbar__links a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #374151;
+  transition: color 0.2s;
+}
+
+.navbar__links a:hover,
+.navbar__links a.active {
+  color: #7c3a1e;
+}
+
+/* ===== HERO CON FONDO ===== */
+.login-hero {
+  min-height: calc(100vh - 80px);
+  background-image: url('../../img/IMAGEN2.jpg');;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.login-hero__overlay {
+  width: 100%;
+  max-width: 520px;
+  padding: 4rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ===== TÍTULO ===== */
+.login-hero__title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.45);
+  text-align: center;
+}
+
+/* ===== CARD BLANCA ===== */
+.login-card {
+  background: #fff;
+  border-radius: 4px;
+  padding: 2.5rem 2.5rem 2rem;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* ===== LABELS ===== */
+.reg-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f2937;
+  margin-bottom: 0.3rem;
+  text-align: center;
+}
+
+/* ===== INPUT CON ÍCONO ===== */
+.reg-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.reg-input-wrap:focus-within {
+  border-color: #7c3a1e;
+}
+
+.reg-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.65rem;
+  color: #374151;
+  flex-shrink: 0;
+}
+
+.reg-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.65rem 0.5rem 0.65rem 0;
+  font-size: 0.9rem;
+  color: #1f2937;
+  outline: none;
+}
+
+/* ===== BOTÓN ===== */
+.login-submit-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: #1f2937;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s;
+}
+
+.login-submit-btn:hover {
+  background: #374151;
+}
+
+/* ===== LINK REGISTRO ===== */
+.login-register-link {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.login-register-link a {
+  color: #7c3a1e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-register-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+  .login-hero__title {
+    font-size: 2rem;
+  }
+
+  .login-card {
+    padding: 1.5rem 1.25rem;
+  }
+}

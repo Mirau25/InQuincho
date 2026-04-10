@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "nombre": "Casas con Pileta",
+    "categoria": "quincho",
+    "precio": 120,
+    "descripcion": "Disfruta del paraíso en nuestra casa con piscina considerada como un lujo para muchos, se trataba de propiedades muy exclusivas, únicamente apuntadas a tu diversión y descanso.",
+    "imagen": "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=600&q=80",
+    "destacado": true,
+    "rating": 4.8,
+    "reviews": 34
+  },
+  {
+    "id": 2,
+    "nombre": "Casas de Finde",
+    "categoria": "cabaña",
+    "precio": 200,
+    "descripcion": "Las casas de fin de semana son mucho más que construcciones destinadas a pasar unos días fuera de la ciudad o a descansar luego de un año intenso de trabajo. Representan una vía de escape, una desconexión total y una experiencia directa con el relajo y el disfrute.",
+    "imagen": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80",
+    "destacado": true,
+    "rating": 4.9,
+    "reviews": 58
+  },
+  {
+    "id": 3,
+    "nombre": "Casas Quintas",
+    "categoria": "quinta",
+    "precio": 350,
+    "descripcion": "Una quinta es una propiedad con vivienda que se utiliza como casa de descanso, pues se ubicaban en las zonas rurales cercanas a las poblaciones urbanas. Pueden o no tener una huerta o una pequeña parcela agrícola.",
+    "imagen": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80",
+    "destacado": true,
+    "rating": 4.7,
+    "reviews": 21
+  },
+  {
+    "id": 4,
+    "nombre": "Cabaña Cristal",
+    "categoria": "cabaña",
+    "precio": 450,
+    "descripcion": "La Cabaña Cristal suele ser una experiencia de glamping de lujo caracterizada por paredes de vidrio, ofreciendo vistas panorámicas 180° de la naturaleza, ideales para parejas. Generalmente incluyen jacuzzi privado, malla catamarán, cocina equipada y decoración romántica.",
+    "imagen": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600&q=80",
+    "destacado": false,
+    "rating": 5.0,
+    "reviews": 15
+  },
+  {
+    "id": 5,
+    "nombre": "Casas Finca",
+    "categoria": "finca",
+    "precio": 280,
+    "descripcion": "Tu refugio ideal para desconectar. Esta acogedora casa finca ofrece amplios jardines, zona de BBQ y espacios diseñados para el descanso familiar. Disfruta de atardeceres únicos desde la terraza, habitaciones frescas y un entorno seguro y privado. Perfecta para fines de semana inolvidables o retiros de paz.",
+    "imagen": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80",
+    "destacado": true,
+    "rating": 4.6,
+    "reviews": 42
+  },
+  {
+    "id": 6,
+    "nombre": "Cabaña Rustica",
+    "categoria": "cabaña",
+    "precio": 180,
+    "descripcion": "Las cabañas rústicas de campo son más que simples estructuras; son refugios que nos conectan con la naturaleza y nos brindan un escape del bullicio urbano. Estas acogedoras viviendas, construidas con materiales naturales como madera, piedra y paja, evocan una sensación de calidez y tranquilidad.",
+    "imagen": "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=600&q=80",
+    "destacado": true,
+    "rating": 4.5,
+    "reviews": 27
+  },
+  {
+    "id": 7,
+    "nombre": "Quincho con Asador",
+    "categoria": "quincho",
+    "precio": 150,
+    "descripcion": "Espacio ideal para reuniones y asados en familia. Quincho techado con asador de ladrillo, parrilla completa, mesas y sillas para hasta 20 personas. Incluye cocina equipada y baño privado.",
+    "imagen": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80",
+    "destacado": false,
+    "rating": 4.7,
+    "reviews": 19
+  },
+  {
+    "id": 8,
+    "nombre": "Casa con Jacuzzi",
+    "categoria": "quincho",
+    "precio": 320,
+    "descripcion": "Relájate en nuestra exclusiva casa con jacuzzi privado al aire libre. Rodeada de naturaleza, con deck de madera, vista al jardín y todos los servicios para una estadía de lujo y descanso total.",
+    "imagen": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80",
+    "destacado": false,
+    "rating": 4.9,
+    "reviews": 33
+  }
+]

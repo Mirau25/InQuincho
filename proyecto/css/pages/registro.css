@@ -1,0 +1,239 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar__logo {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.navbar__logo-text {
+  color: #1f2937;
+}
+
+.navbar__links a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #374151;
+  transition: color 0.2s;
+}
+
+.navbar__links a:hover,
+.navbar__links a.active {
+  color: #7c3a1e;
+}
+
+/* ===== HERO CON FONDO ===== */
+.registro-hero {
+  min-height: calc(100vh - 80px);
+  background-image: url('../../img/IMAGEN2.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.registro-hero__overlay {
+  width: 100%;
+  max-width: 780px;
+  padding: 3rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ===== TÍTULO ===== */
+.registro-hero__title {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.45);
+}
+
+/* ===== CARD BLANCA ===== */
+.registro-card {
+  background: #fff;
+  border-radius: 4px;
+  padding: 2.5rem 2.5rem 2rem;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+
+/* ===== GRID 2 COLUMNAS ===== */
+.registro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+/* El campo teléfono ocupa solo la columna izquierda */
+.registro-grid .form-group:nth-child(5) {
+  grid-column: 1;
+}
+
+/* ===== LABELS ===== */
+.reg-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f2937;
+  margin-bottom: 0.3rem;
+}
+
+/* ===== INPUT CON ÍCONO ===== */
+.reg-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.reg-input-wrap:focus-within {
+  border-color: #7c3a1e;
+}
+
+.reg-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.65rem;
+  color: #374151;
+  flex-shrink: 0;
+}
+
+.reg-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.6rem 0.5rem 0.6rem 0;
+  font-size: 0.9rem;
+  color: #1f2937;
+  outline: none;
+}
+
+.reg-input.error + .reg-icon,
+.reg-input-wrap:has(.reg-input.error) {
+  border-color: #ef4444;
+}
+
+/* override form-input styles para esta página */
+.registro-card .form-input {
+  background: #e5e7eb;
+  border: 1.5px solid transparent;
+}
+
+.registro-card .form-input:focus {
+  border-color: #7c3a1e;
+  box-shadow: none;
+}
+
+/* ===== TÉRMINOS ===== */
+.reg-terminos {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.reg-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.reg-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #7c3a1e;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ===== FOOTER DEL FORM ===== */
+.reg-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.reg-login-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.reg-login-link:hover {
+  color: #7c3a1e;
+  text-decoration: underline;
+}
+
+.reg-submit-btn {
+  background: #1f2937;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reg-submit-btn:hover {
+  background: #374151;
+}
+
+/* ===== ALERTS ===== */
+.alert {
+  margin-bottom: 1rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .registro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registro-grid .form-group:nth-child(5) {
+    grid-column: 1;
+  }
+
+  .registro-hero__title {
+    font-size: 2rem;
+  }
+
+  .registro-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .reg-form-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reg-submit-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

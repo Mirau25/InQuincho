@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - InQuincho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/contacto.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="img/logo.png.png" alt="InQuincho logo" class="navbar__logo-img">
+        <span class="navbar__logo-text">InQuincho</span>
+      </a>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="catalogo.html">SERVICIOS</a></li>
+        <li><a href="favoritos.html">FAVORITOS</a></li>
+        <li><a href="contacto.html">CONTACTO</a></li>
+        <li><a href="contacto.html#quienes">¿QUIÉNES SOMOS?</a></li>
+        <li><a href="index.html#mas-informacion">MÁS INFORMACIÓN</a></li>
+        <span id="auth-links" style="display:contents"></span>
+      </ul>
+      <button class="navbar__hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ENCABEZADO -->
+    <div class="contacto-header">
+      <h1>CONTACTO</h1>
+      <p>Tienes alguna consulta? Estamos para ayudarte</p>
+    </div>
+
+    <div class="contacto-layout">
+
+      <!-- COLUMNA IZQUIERDA: INFO -->
+      <aside class="contacto-info">
+        <h2>Informacion de Contacto</h2>
+
+        <div class="info-block">
+          <h3>DIRECCION</h3>
+          <p>Av. El Dorado 26-34 Bogota<br>Colombia</p>
+        </div>
+
+        <div class="info-block">
+          <h3>CORREO ELECTRONICO</h3>
+          <p>contacto@servipro.com</p>
+        </div>
+
+        <div class="info-block">
+          <h3>TELEFONO</h3>
+          <p>+57 6010000000</p>
+        </div>
+
+        <div class="info-block">
+          <h3>HORARIO DE ATENCION</h3>
+          <p>Lun - Vie: 9:00 a 18:00<br>Sab: 10:00 a 14:00</p>
+        </div>
+      </aside>
+
+      <!-- DIVISOR VERTICAL -->
+      <div class="contacto-divider"></div>
+
+      <!-- COLUMNA DERECHA: FORMULARIO -->
+      <section class="contacto-form-col">
+        <h2 class="contacto-form-col__title">Envianos tu mensaje</h2>
+
+        <div class="alert alert-success" id="alert-success" role="alert"></div>
+        <div class="alert alert-error" id="alert-error" role="alert"></div>
+
+        <form id="form-contacto" novalidate class="contacto-form">
+
+          <div class="contacto-form__row">
+            <div class="form-group">
+              <label class="contacto-label" for="nombre">NOMBRE</label>
+              <input type="text" id="nombre" class="contacto-input" placeholder="">
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label class="contacto-label" for="apellido">APELLIDO</label>
+              <input type="text" id="apellido" class="contacto-input" placeholder="">
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="contacto-label" for="email">CORREO ELECTRONICO</label>
+            <input type="email" id="email" class="contacto-input" placeholder="">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="contacto-label" for="telefono">TELEFONO</label>
+            <input type="tel" id="telefono" class="contacto-input contacto-input--half" placeholder="">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="contacto-label" for="motivo">MOTIVO DE CONTACTO</label>
+            <select id="motivo" class="contacto-input contacto-select">
+              <option value="">Selecciona una opcion</option>
+              <option value="consulta">Consulta general</option>
+              <option value="servicio">Información de servicio</option>
+              <option value="soporte">Soporte técnico</option>
+              <option value="otro">Otro</option>
+            </select>
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="contacto-label" for="mensaje">MENSAJE</label>
+            <textarea id="mensaje" class="contacto-input contacto-textarea" placeholder=""></textarea>
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="contacto-submit-btn">ENVIAR MENSAJE</button>
+
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER OSCURO -->
+  <footer class="footer-dark">
+    <div class="footer-dark__inner">
+      <div class="footer-dark__col">
+        <h4>SERVICIOS</h4>
+        <ul>
+          <li><a href="catalogo.html?categoria=diseño">Diseño</a></li>
+          <li><a href="catalogo.html?categoria=desarrollo">Desarrollo</a></li>
+          <li><a href="catalogo.html?categoria=marketing">Marketing</a></li>
+          <li><a href="catalogo.html?categoria=fotografía">Fotografía</a></li>
+          <li><a href="catalogo.html?categoria=contenido">Contenido</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__col">
+        <h4>CENTRO DE AYUDA</h4>
+        <ul>
+          <li><a href="#">Centro de Ayuda</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Página de status</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52594.26!2d-58.4370!3d-34.6037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcca3b4ef90cbd%3A0xa0b3812e88e88e87!2sBuenos%20Aires!5e0!3m2!1ses!2sar!4v1"
+          width="100%" height="140" style="border:0; border-radius:6px" allowfullscreen="" loading="lazy"
+          title="Mapa de ubicación">
+        </iframe>
+      </div>
+    </div>
+    <div class="footer-dark__bottom">
+      <div class="footer-dark__social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+        <a href="#" aria-label="Facebook">📘</a>
+      </div>
+      <p>&copy; 2025-2026 ServiPro Derechos Reservados | JMES</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/navbar.js';
+    import { validarFormulario, reglas, mostrarError } from './js/validaciones.js';
+
+    initNavbar();
+
+    const form = document.getElementById('form-contacto');
+    const alertSuccess = document.getElementById('alert-success');
+    const alertError = document.getElementById('alert-error');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alertError.classList.remove('visible');
+
+      const nombre   = document.getElementById('nombre');
+      const apellido = document.getElementById('apellido');
+      const email    = document.getElementById('email');
+      const telefono = document.getElementById('telefono');
+      const motivo   = document.getElementById('motivo');
+      const mensaje  = document.getElementById('mensaje');
+
+      const mapa = new Map([
+        [nombre,   [reglas.requerido, reglas.soloLetras]],
+        [apellido, [reglas.requerido, reglas.soloLetras]],
+        [email,    [reglas.requerido, reglas.email]],
+        [telefono, [reglas.requerido]],
+        [motivo,   [reglas.requerido]],
+        [mensaje,  [reglas.requerido, reglas.minLength(10)]],
+      ]);
+
+      if (!validarFormulario(mapa)) return;
+
+      alertSuccess.textContent = '✅ Mensaje enviado. ¡Nos pondremos en contacto pronto!';
+      alertSuccess.classList.add('visible');
+      form.reset();
+      form.querySelectorAll('.contacto-input').forEach(i => i.classList.remove('success'));
+      setTimeout(() => alertSuccess.classList.remove('visible'), 5000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoritos - InQuincho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/favoritos.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="img/logo.png.png" alt="InQuincho logo" class="navbar__logo-img">
+        <span class="navbar__logo-text">InQuincho</span>
+      </a>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="catalogo.html">SERVICIOS</a></li>
+        <li><a href="favoritos.html">FAVORITOS</a></li>
+        <li><a href="contacto.html">CONTACTO</a></li>
+        <li><a href="contacto.html">¿QUIÉNES SOMOS?</a></li>
+        <li><a href="index.html#mas-informacion">MÁS INFORMACIÓN</a></li>
+        <span id="auth-links" style="display:contents"></span>
+      </ul>
+      <button class="navbar__hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HEADER FAVORITOS -->
+  <div class="favs-page-header">
+    <h1 class="favs-page-header__title">Favoritos</h1>
+    <div class="favs-page-header__info">
+      <span class="favs-page-header__logo-icon">🏠</span>
+      <p>Aquí podrás visualizar tus productos seleccionados anteriormente, además de agregarles una cantidad y poder agregar nuevos.</p>
+    </div>
+    <a href="catalogo.html" class="btn-agregar">Agregar</a>
+  </div>
+
+  <main>
+    <div class="favoritos-container">
+      <ul class="favs-list" id="favs-list">
+        <div class="spinner"></div>
+      </ul>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state" style="display:none">
+        <div class="empty-state__icon">💔</div>
+        <h3>No tenés favoritos aún</h3>
+        <p>Explorá el catálogo y guardá los servicios que te interesen.</p>
+        <a href="catalogo.html" class="btn-agregar" style="margin-top:1.5rem; display:inline-block">Ir al catálogo</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER OSCURO -->
+  <footer class="footer-dark">
+    <div class="footer-dark__inner">
+      <div class="footer-dark__col">
+        <h4>SERVICIOS</h4>
+        <ul>
+          <li><a href="catalogo.html?categoria=diseño">Diseño</a></li>
+          <li><a href="catalogo.html?categoria=desarrollo">Desarrollo</a></li>
+          <li><a href="catalogo.html?categoria=marketing">Marketing</a></li>
+          <li><a href="catalogo.html?categoria=fotografía">Fotografía</a></li>
+          <li><a href="catalogo.html?categoria=contenido">Contenido</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__col">
+        <h4>CENTRO DE AYUDA</h4>
+        <ul>
+          <li><a href="#">Centro de Ayuda</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Página de status</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52594.26!2d-58.4370!3d-34.6037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcca3b4ef90cbd%3A0xa0b3812e88e88e87!2sBuenos%20Aires!5e0!3m2!1ses!2sar!4v1"
+          width="100%" height="140" style="border:0; border-radius:6px" allowfullscreen="" loading="lazy"
+          title="Mapa de ubicación">
+        </iframe>
+      </div>
+    </div>
+    <div class="footer-dark__bottom">
+      <div class="footer-dark__social">
+        <a href="#" aria-label="Instagram">&#9711;</a>
+        <a href="#" aria-label="Twitter">&#9711;</a>
+        <a href="#" aria-label="Facebook">&#9711;</a>
+      </div>
+      <p>&copy; 2025-2026 ServiPro Derechos Reservados | JMES</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/navbar.js';
+    import { cargarServicios } from './js/render.js';
+    import { getFavoritos, toggleFavorito, actualizarContadorNav } from './js/favoritos.js';
+
+    initNavbar();
+
+    const list = document.getElementById('favs-list');
+    const emptyState = document.getElementById('empty-state');
+    let todosLosServicios = [];
+
+    function crearFavItem(servicio) {
+      const li = document.createElement('li');
+      li.className = 'fav-item';
+      li.dataset.id = servicio.id;
+      li.innerHTML = `
+        <a href="detalle.html?id=${servicio.id}" class="fav-item__img-wrap">
+          <img src="${servicio.imagen}" alt="${servicio.nombre}" loading="lazy">
+        </a>
+        <span class="fav-item__name">
+          <a href="detalle.html?id=${servicio.id}">${servicio.nombre}</a>
+        </span>
+        <div class="fav-item__actions">
+          <button class="fav-item__btn fav-item__btn--delete" aria-label="Eliminar de favoritos" title="Eliminar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+          <button class="fav-item__btn fav-item__btn--star" aria-label="Destacar" title="Destacar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+        </div>
+      `;
+
+      li.querySelector('.fav-item__btn--delete').addEventListener('click', () => {
+        toggleFavorito(servicio.id);
+        li.classList.add('fav-item--removing');
+        setTimeout(() => {
+          li.remove();
+          checkEmpty();
+        }, 300);
+      });
+
+      li.querySelector('.fav-item__btn--star').addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active');
+      });
+
+      return li;
+    }
+
+    function checkEmpty() {
+      const items = list.querySelectorAll('.fav-item');
+      if (!items.length) {
+        list.style.display = 'none';
+        emptyState.style.display = 'block';
+      }
+    }
+
+    function renderFavs(servicios) {
+      const ids = getFavoritos();
+      const favs = servicios.filter(s => ids.includes(s.id));
+      list.innerHTML = '';
+
+      if (!favs.length) {
+        list.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      list.style.display = 'flex';
+      emptyState.style.display = 'none';
+      favs.forEach(s => list.appendChild(crearFavItem(s)));
+    }
+
+    cargarServicios().then(data => {
+      todosLosServicios = data;
+      renderFavs(data);
+    });
+  </script>
+</body>
+</html>

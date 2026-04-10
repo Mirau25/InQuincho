@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto - InQuincho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/detalle.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="img/logo.png.png" alt="InQuincho logo" class="navbar__logo-img">
+        <span class="navbar__logo-text">InQuincho</span>
+      </a>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="catalogo.html">SERVICIOS</a></li>
+        <li><a href="favoritos.html">FAVORITOS</a></li>
+        <li><a href="contacto.html">CONTACTO</a></li>
+        <li><a href="contacto.html#quienes">¿QUIÉNES SOMOS?</a></li>
+        <li><a href="index.html#mas-informacion">MÁS INFORMACIÓN</a></li>
+        <span id="auth-links" style="display:contents"></span>
+      </ul>
+      <button class="navbar__hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="detalle-wrapper" id="detalle-wrapper">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER OSCURO -->
+  <footer class="footer-dark">
+    <div class="footer-dark__inner">
+      <div class="footer-dark__col">
+        <h4>SERVICIOS</h4>
+        <ul>
+          <li><a href="catalogo.html?categoria=diseño">Diseño</a></li>
+          <li><a href="catalogo.html?categoria=desarrollo">Desarrollo</a></li>
+          <li><a href="catalogo.html?categoria=marketing">Marketing</a></li>
+          <li><a href="catalogo.html?categoria=fotografía">Fotografía</a></li>
+          <li><a href="catalogo.html?categoria=contenido">Contenido</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__col">
+        <h4>CENTRO DE AYUDA</h4>
+        <ul>
+          <li><a href="#">Centro de Ayuda</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Página de status</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52594.26!2d-58.4370!3d-34.6037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcca3b4ef90cbd%3A0xa0b3812e88e88e87!2sBuenos%20Aires!5e0!3m2!1ses!2sar!4v1"
+          width="100%" height="140" style="border:0; border-radius:6px" allowfullscreen="" loading="lazy"
+          title="Mapa de ubicación">
+        </iframe>
+      </div>
+    </div>
+    <div class="footer-dark__bottom">
+      <div class="footer-dark__social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+        <a href="#" aria-label="Facebook">📘</a>
+      </div>
+      <p>&copy; 2025-2026 ServiPro Derechos Reservados | JMES</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/navbar.js';
+    import { cargarServicios } from './js/render.js';
+    import { esFavorito, toggleFavorito } from './js/favoritos.js';
+
+    initNavbar();
+
+    const wrapper = document.getElementById('detalle-wrapper');
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'));
+
+    cargarServicios().then(servicios => {
+      const servicio = servicios.find(s => s.id === id);
+
+      if (!servicio) {
+        wrapper.innerHTML = `
+          <div class="empty-state" style="padding:4rem 1rem; text-align:center">
+            <div style="font-size:3rem">😕</div>
+            <h3 style="margin:1rem 0 0.5rem">Servicio no encontrado</h3>
+            <a href="catalogo.html" class="btn-mas-productos" style="margin-top:1rem; display:inline-block">Volver al catálogo</a>
+          </div>`;
+        return;
+      }
+
+      document.title = `${servicio.nombre} - ServiPro`;
+
+      // Imágenes extra: usamos otras del JSON como "galería simulada"
+      const extras = servicios.filter(s => s.id !== servicio.id).slice(0, 3);
+
+      const esFav = esFavorito(servicio.id);
+
+      wrapper.innerHTML = `
+        <h1 class="detalle-titulo">PRODUCTO</h1>
+
+        <div class="detalle-main">
+          <img class="detalle-main__img" src="${servicio.imagen}" alt="${servicio.nombre}">
+          <div class="detalle-main__info">
+            <h2 class="detalle-main__label">DESCRIPCIÓN</h2>
+            <p class="detalle-main__desc">${servicio.descripcion}</p>
+            <div class="detalle-main__actions">
+              <button class="detalle-action-btn star-btn" aria-label="Destacar" title="Destacar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+              <button class="detalle-action-btn share-btn" aria-label="Compartir" title="Copiar enlace">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </button>
+              <button class="detalle-action-btn fav-toggle-btn ${esFav ? 'active' : ''}" data-id="${servicio.id}" aria-label="Favorito" title="Agregar a favoritos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="${esFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="detalle-galeria-titulo">Más Imagenes:</h2>
+        <div class="detalle-galeria">
+          ${extras.map(s => `
+            <a href="detalle.html?id=${s.id}" class="detalle-galeria__item">
+              <img src="${s.imagen}" alt="${s.nombre}" loading="lazy">
+            </a>
+          `).join('')}
+        </div>
+
+        <div class="detalle-mas-productos">
+          <a href="catalogo.html" class="btn-mas-productos">Más Productos</a>
+        </div>
+      `;
+
+      // Fav toggle
+      wrapper.querySelector('.fav-toggle-btn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        const agregado = toggleFavorito(servicio.id);
+        btn.classList.toggle('active', agregado);
+        const path = btn.querySelector('path');
+        if (path) path.setAttribute('fill', agregado ? 'currentColor' : 'none');
+      });
+
+      // Star toggle
+      wrapper.querySelector('.star-btn').addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active');
+      });
+
+      // Share
+      wrapper.querySelector('.share-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(window.location.href);
+      });
+    });
+  </script>
+</body>
+</html>

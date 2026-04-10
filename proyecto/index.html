@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InQuincho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="img/logo.png.png" alt="InQuincho logo" class="navbar__logo-img">
+        <span class="navbar__logo-text">InQuincho</span>
+      </a>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="catalogo.html">CATÁLOGO</a></li>
+        <li>
+          <a href="favoritos.html">FAVORITOS
+            <span class="fav-count" style="display:none">0</span>
+          </a>
+        </li>
+        <li><a href="contacto.html">CONTACTO</a></li>
+        <li><a href="#quienes-somos">¿QUIÉNES SOMOS?</a></li>
+        <li><a href="#mas-informacion">MÁS INFORMACIÓN</a></li>
+        <span id="auth-links" style="display:contents"></span>
+      </ul>
+      <button class="navbar__hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO FULL WIDTH -->
+    <section class="hero-full">
+      <img
+        src="img/IMAGEN1.jpg"
+        alt="Paisaje de montaña con cabaña"
+        class="hero-full__img"
+      >
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="home-section" id="catalogo">
+      <div class="home-section__header">
+        <h2>CATÁLOGO</h2>
+        <p>Te ofrecemos el mejor servicio!!!</p>
+      </div>
+      <div class="home-catalogo__grid" id="home-grid">
+        <div class="spinner"></div>
+      </div>
+    </section>
+
+    <!-- ¿QUIÉNES SOMOS? -->
+    <section class="home-section quienes-somos" id="quienes-somos">
+      <div class="home-section__header">
+        <h2>¿QUIÉNES SOMOS?</h2>
+        <p>Ven y descubre como nacimos!!!</p>
+      </div>
+      <div class="quienes-somos__card">
+        <div class="quienes-somos__text">
+          <h3>InQuincho</h3>
+          <p>
+            Nuestro sitio nace a partir de la idea de crear una plataforma para que los administradores de servicios, debido a que no existe en el mercado una aplicación específica para alquileres de espacios para eventos y fiestas.
+          </p>
+          <p>
+            Además, queremos ofrecer a nuestros visitantes un sitio confiable para rentar cualquier tipo de inmueble o cabaña. Ofrecemos alquileres temporarios junto a propiedades completas como parcelas, tales como quinchos, patios, garajes... Los cuales pueden contar con una gran cantidad de servicios como: piscina, internet, spa, entre otros.
+          </p>
+        </div>
+        <div class="quienes-somos__img">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80" alt="Propiedad ServiPro">
+        </div>
+      </div>
+    </section>
+
+    <!-- MÁS INFORMACIÓN / REGISTRO -->
+    <section class="home-section mas-informacion" id="mas-informacion">
+      <div class="home-section__header">
+        <h2>MÁS INFORMACIÓN</h2>
+        <p>Registrate y disfruta de esta gran experiencia!!!</p>
+      </div>
+
+      <div class="registro-inline">
+        <h3 class="registro-inline__title">FORMULARIO DE REGISTRO</h3>
+
+        <div class="alert alert-error" id="alert-error" role="alert"></div>
+        <div class="alert alert-success" id="alert-success" role="alert"></div>
+
+        <form id="form-registro-home" novalidate class="registro-inline__form">
+          <div class="form-group">
+            <label class="form-label" for="reg-nombre">Nombre completo</label>
+            <input type="text" id="reg-nombre" class="form-input" placeholder="Tu nombre">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="tu@email.com">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Contraseña</label>
+            <input type="password" id="reg-password" class="form-input" placeholder="Mínimo 8 caracteres">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirmar">Confirmar contraseña</label>
+            <input type="password" id="reg-confirmar" class="form-input" placeholder="Repetí tu contraseña">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn-registro-submit">Registrarse</button>
+        </form>
+
+        <p class="registro-inline__login">
+          ¿Ya tenés cuenta? <a href="login.html">Iniciá sesión</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER OSCURO -->
+  <footer class="footer-dark">
+    <div class="footer-dark__inner">
+      <div class="footer-dark__col">
+        <h4>SERVICIOS</h4>
+        <ul>
+          <li><a href="catalogo.html?categoria=diseño">Diseño</a></li>
+          <li><a href="catalogo.html?categoria=desarrollo">Desarrollo</a></li>
+          <li><a href="catalogo.html?categoria=marketing">Marketing</a></li>
+          <li><a href="catalogo.html?categoria=fotografía">Fotografía</a></li>
+          <li><a href="catalogo.html?categoria=contenido">Contenido</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__col">
+        <h4>CENTRO DE AYUDA</h4>
+        <ul>
+          <li><a href="#">Centro de Ayuda</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Página de status</a></li>
+        </ul>
+      </div>
+      <div class="footer-dark__map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52594.26!2d-58.4370!3d-34.6037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcca3b4ef90cbd%3A0xa0b3812e88e88e87!2sBuenos%20Aires!5e0!3m2!1ses!2sar!4v1"
+          width="100%" height="140" style="border:0; border-radius:6px" allowfullscreen="" loading="lazy"
+          title="Mapa de ubicación">
+        </iframe>
+      </div>
+    </div>
+    <div class="footer-dark__bottom">
+      <div class="footer-dark__social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+        <a href="#" aria-label="Facebook">📘</a>
+      </div>
+      <p>&copy; 2025-2026 ServiPro Derechos Reservados | JMES</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/navbar.js';
+    import { cargarServicios } from './js/render.js';
+    import { esFavorito, toggleFavorito } from './js/favoritos.js';
+    import { validarFormulario, reglas } from './js/validaciones.js';
+    import { registrarUsuario } from './js/auth.js';
+
+    initNavbar();
+
+    // --- Render cards catálogo ---
+    function crearHomeCard(servicio) {
+      const esFav = esFavorito(servicio.id);
+      const card = document.createElement('article');
+      card.className = 'home-card';
+      card.innerHTML = `
+        <a href="detalle.html?id=${servicio.id}" class="home-card__img-wrap">
+          <img src="${servicio.imagen}" alt="${servicio.nombre}" loading="lazy">
+        </a>
+        <div class="home-card__body">
+          <h3 class="home-card__title">
+            <a href="detalle.html?id=${servicio.id}">${servicio.nombre.toUpperCase()}</a>
+          </h3>
+          <p class="home-card__brand">@InQuincho</p>
+          <p class="home-card__desc">${servicio.descripcion}</p>
+          <div class="home-card__footer">
+            <span class="home-card__price">$${servicio.precio}</span>
+            <button class="fav-btn ${esFav ? 'active' : ''}" data-id="${servicio.id}" aria-label="Favorito">
+              ${esFav ? '❤️' : '🤍'}
+            </button>
+          </div>
+        </div>
+      `;
+      card.querySelector('.fav-btn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        const agregado = toggleFavorito(parseInt(btn.dataset.id));
+        btn.classList.toggle('active', agregado);
+        btn.textContent = agregado ? '❤️' : '🤍';
+      });
+      return card;
+    }
+
+    cargarServicios().then(servicios => {
+      const grid = document.getElementById('home-grid');
+      grid.innerHTML = '';
+      servicios.forEach(s => grid.appendChild(crearHomeCard(s)));
+    });
+
+    // --- Formulario de registro inline ---
+    const form = document.getElementById('form-registro-home');
+    const alertError = document.getElementById('alert-error');
+    const alertSuccess = document.getElementById('alert-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alertError.classList.remove('visible');
+
+      const nombre = document.getElementById('reg-nombre');
+      const email = document.getElementById('reg-email');
+      const password = document.getElementById('reg-password');
+      const confirmar = document.getElementById('reg-confirmar');
+
+      const mapa = new Map([
+        [nombre,   [reglas.requerido, reglas.soloLetras]],
+        [email,    [reglas.requerido, reglas.email]],
+        [password, [reglas.requerido, reglas.minLength(8)]],
+        [confirmar,[reglas.requerido, reglas.confirmarPassword(password.value)]],
+      ]);
+
+      if (!validarFormulario(mapa)) return;
+
+      const resultado = registrarUsuario({
+        nombre: nombre.value.trim(),
+        email: email.value.trim(),
+        password: password.value,
+      });
+
+      if (!resultado.ok) {
+        alertError.textContent = resultado.mensaje;
+        alertError.classList.add('visible');
+        return;
+      }
+
+      alertSuccess.textContent = '✅ Cuenta creada correctamente. ¡Bienvenido!';
+      alertSuccess.classList.add('visible');
+      form.reset();
+      form.querySelectorAll('.form-input').forEach(i => i.classList.remove('success'));
+      setTimeout(() => alertSuccess.classList.remove('visible'), 4000);
+    });
+  </script>
+</body>
+</html>
